@@ -47,7 +47,6 @@ async with db.sqlorContext(dbname) as sor:
     node = nodes[0]
     url = cpc.pcapi_url + "/pcapi/api/v1/cluster/common/delete_cpcpod"
     debug(f"请求url: {url=}")
-    debug(f"目标IP认证信息: {node.ip=} {node.sshport=} {node.adminuser=} {password_decode(node.adminpwd)=}")
     # 请求方式待定,取决于获取参数值方式
 
     userorgid = await get_userorgid()
@@ -92,7 +91,7 @@ async with db.sqlorContext(dbname) as sor:
         if key in params:
             del params[key]
 
-    debug(f'请求pcapi参数: {params}')
+    debug('请求pcapi参数: keys=%s' % sorted(params.keys()))
 
     # 框架不支持超时时间
     resp = requests.post(url,

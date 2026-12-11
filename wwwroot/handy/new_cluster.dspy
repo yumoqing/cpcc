@@ -29,7 +29,6 @@ async with db.sqlorContext(dbname) as sor:
 	node = nodes[0]
 	url = cpc.pcapi_url + "/pcapi/api/v1/cluster/common/new_cluster"
 	debug(f"请求url: {url=}")
-	debug(f"目标IP认证信息: {node.ip=} {node.sshport=} {node.adminuser=} {password_decode(node.adminpwd)=}")
 	# 请求方式待定,取决于获取参数值方式
 	debug(333)		
 	headers = basic_auth_headers('ysh', 'Kyy@123456')
