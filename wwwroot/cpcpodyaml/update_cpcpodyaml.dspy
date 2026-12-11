@@ -84,7 +84,6 @@ async with db.sqlorContext(dbname) as sor:
         if key in params:
             del params[key]
 
-    debug('请求pcapi参数: params_keys=%s' % sorted(params.keys()))
     # 框架不支持超时时间
     resp = requests.post(url,
         headers = headers,
