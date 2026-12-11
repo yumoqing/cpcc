@@ -52,7 +52,7 @@ async with db.sqlorContext(dbname) as sor:
         'psssword':password_decode(node.adminpwd),
         'kubeconfig':kubeconfig
     }
-    debug(f'请求参数{params=}')
+    debug('请求参数params_keys=%s' % sorted(params.keys()))
 
     #resp = await hc.request(url, method='GET',
     #	headers = headers,

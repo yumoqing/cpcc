@@ -3,7 +3,7 @@
 #	cluster_type
 #	ctl_nodeid
 #	cluster_name
-debug(f'{params_kw=}')
+debug('params_keys=%s' % sorted(params_kw.keys()))
 dbname = get_module_dbname('cpcc')
 db = DBPools()
 cpcid = params_kw.cpcid
@@ -46,7 +46,7 @@ async with db.sqlorContext(dbname) as sor:
 		'psssword':password_decode(node.adminpwd),
 		'role':"master"
 	}
-	debug(f'{params=}')
+	debug('params_keys=%s' % sorted(params.keys()))
 	debug(1111111)
 	#resp = await hc.request(url, method='POST',
 	#	headers = headers,

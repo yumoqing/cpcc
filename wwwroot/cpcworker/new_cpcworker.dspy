@@ -1,7 +1,7 @@
 # params_kw:
 #   clusterid
 # 	worker_nodeid
-debug(f'{params_kw=}')
+debug('params_keys=%s' % sorted(params_kw.keys()))
 dbname = get_module_dbname('cpcc')
 db = DBPools()
 clusterid = params_kw.clusterid
@@ -51,7 +51,7 @@ async with db.sqlorContext(dbname) as sor:
 		'role':"worker",
 		'join_command':join_command
 	}
-	debug(f'{params=}')
+	debug('params_keys=%s' % sorted(params.keys()))
 	
 	#resp = await hc.request(url, method='POST',
 	#	headers = headers,

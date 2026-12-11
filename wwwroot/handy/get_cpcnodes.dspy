@@ -1,4 +1,4 @@
-debug(f'{params_kw=}')
+debug('params_keys=%s' % sorted(params_kw.keys()))
 db = DBPools()
 dbname = get_module_dbname('cpcc')
 ns = {

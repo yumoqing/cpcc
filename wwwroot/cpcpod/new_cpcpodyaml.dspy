@@ -1,6 +1,6 @@
 # params_kw:
 #   clusterid
-debug(f'Web参数：{params_kw=}')
+debug('Web参数：params_keys=%s' % sorted(params_kw.keys()))
 dbname = get_module_dbname('cpcc')
 db = DBPools()
 clusterid = params_kw.clusterid
@@ -92,7 +92,7 @@ async with db.sqlorContext(dbname) as sor:
 	params['id'] = yamlconfig_id
 	params['cpcid'] = cpcid
 	if json.loads(resp).get("status") == True:
-		debug(f"更新资源yaml配置元数据: {params=}")
+		debug('更新资源yaml配置元数据: params_keys=%s' % sorted(params.keys()))
 		await sor.C('yaml_config', params)
 		return UiMessage(title='新增YAML参数', message='资源实例参数更新成功,请10秒后查看实时资源实例面板')
 	else:
